@@ -1,0 +1,60 @@
+{
+  "name": "art-mini-school-portal",
+  "version": "0.1.0",
+  "description": "中学校美術62テーマの検索・分類・プレイヤー設計を公開する、メディア分離型ART MINIポータル",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dechampide/art-mini-school-portal.git"
+  },
+  "homepage": "https://art-mini-school-portal.dechamp.chatgpt.site/",
+  "bugs": {
+    "url": "https://github.com/dechampide/art-mini-school-portal/issues"
+  },
+  "keywords": [
+    "art-education",
+    "japanese-education",
+    "middle-school",
+    "nextjs",
+    "react",
+    "vinext"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "data:episodes": "node scripts/generate-episodes.mjs",
+    "sync:premium": "node scripts/sync-premium-videos.mjs",
+    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "check:public": "node scripts/check-public-release.mjs",
+    "audit:dependencies": "npm audit --audit-level=high",
+    "verify": "npm run lint && npm run test && npm run check:public",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+  },
+  "dependencies": {
+    "next": "16.3.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.52.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.3.1",
+    "react-server-dom-webpack": "19.2.8",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "0.0.45",
+    "vite": "8.2.1",
+    "wrangler": "4.123.0"
+  },
+  "type": "module"
+}
